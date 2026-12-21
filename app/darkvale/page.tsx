@@ -299,61 +299,65 @@ const DarkvalePage = () => {
       </div>
 
       {activeItem && selectedIndex !== null && (
-        <div
-          role="dialog"
-          aria-modal="true"
+        <dialog
+          open
           aria-label={activeItem.label}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-3 sm:p-6 backdrop-blur-md"
-          onClick={() => setSelectedIndex(null)}
+          className="fixed inset-0 z-50 m-0 flex h-full w-full max-h-none max-w-none items-center justify-center border-0 bg-transparent p-3 sm:p-6"
         >
           <button
             type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setSelectedIndex(null);
-            }}
+            onClick={() => setSelectedIndex(null)}
             aria-label="Close preview"
-            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white/80 transition hover:border-red-500/50 hover:bg-black hover:text-white cursor-pointer"
+            tabIndex={-1}
+            className="fixed inset-0 bg-black/90 backdrop-blur-md cursor-default"
+          />
+
+          <button
+            type="button"
+            onClick={() => setSelectedIndex(null)}
+            aria-label="Close preview"
+            className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white/80 transition hover:border-red-500/50 hover:bg-black hover:text-white cursor-pointer"
           >
             <X size={20} aria-hidden="true" />
           </button>
 
           <button
             type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setSelectedIndex((selectedIndex - 1 + ALL_MEDIA.length) % ALL_MEDIA.length);
-            }}
+            onClick={() => setSelectedIndex((selectedIndex - 1 + ALL_MEDIA.length) % ALL_MEDIA.length)}
             aria-label="Previous image"
-            className="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white/80 transition hover:border-red-500/50 hover:bg-black hover:text-white cursor-pointer"
+            className="absolute left-2 sm:left-5 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white/80 transition hover:border-red-500/50 hover:bg-black hover:text-white cursor-pointer"
           >
             <ChevronLeft size={22} aria-hidden="true" />
           </button>
 
           <div
-            className="flex max-h-[88vh] w-full max-w-5xl flex-col items-center gap-4 px-10 sm:px-14"
-            onClick={(e) => e.stopPropagation()}
+            className="relative z-10 flex max-h-[88vh] w-full max-w-5xl flex-col items-center gap-4 px-10 sm:px-14"
           >
             <div className="relative flex min-h-[40vh] max-h-[74vh] w-full items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 shadow-2xl">
               {isLoading && (
-                <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-sm text-ivory/70">
+                <output className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-sm text-ivory/70">
                   <Loader2 size={32} className="animate-spin text-gold" aria-hidden="true" />
                   <span>Loading image…</span>
-                </div>
+                </output>
               )}
               {hasFailed && (
                 <p role="alert" className="absolute px-4 text-center text-sm text-ivory/70">
                   This image couldn’t load. Close the preview and try again.
                 </p>
               )}
-              <img
-                key={activeItem.src}
-                src={previewSrc ?? undefined}
-                alt={activeItem.alt}
-                onLoad={() => setPreview({ src: getPreviewSrc(activeItem.src), failed: false })}
-                onError={() => setPreview({ src: getPreviewSrc(activeItem.src), failed: true })}
-                className={`max-h-[74vh] w-auto max-w-full object-contain transition-opacity duration-300 ${isLoading || hasFailed ? 'opacity-0' : 'opacity-100'}`}
-              />
+              {previewSrc && (
+                <NextImage
+                  key={activeItem.src}
+                  src={previewSrc}
+                  alt={activeItem.alt}
+                  width={activeItem.width}
+                  height={activeItem.height}
+                  unoptimized
+                  onLoad={() => setPreview({ src: getPreviewSrc(activeItem.src), failed: false })}
+                  onError={() => setPreview({ src: getPreviewSrc(activeItem.src), failed: true })}
+                  className={`max-h-[74vh] w-auto max-w-full object-contain transition-opacity duration-300 ${isLoading || hasFailed ? 'opacity-0' : 'opacity-100'}`}
+                />
+              )}
             </div>
 
             <div className="flex w-full flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-zinc-950/80 px-4 py-2.5 backdrop-blur-md">
@@ -377,16 +381,13 @@ const DarkvalePage = () => {
 
           <button
             type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setSelectedIndex((selectedIndex + 1) % ALL_MEDIA.length);
-            }}
+            onClick={() => setSelectedIndex((selectedIndex + 1) % ALL_MEDIA.length)}
             aria-label="Next image"
-            className="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white/80 transition hover:border-red-500/50 hover:bg-black hover:text-white cursor-pointer"
+            className="absolute right-2 sm:right-5 top-1/2 z-20 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/60 text-white/80 transition hover:border-red-500/50 hover:bg-black hover:text-white cursor-pointer"
           >
             <ChevronRight size={22} aria-hidden="true" />
           </button>
-        </div>
+        </dialog>
       )}
     </div>
   )

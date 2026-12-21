@@ -63,7 +63,7 @@ export default function PageLoader() {
     if (phase !== 'nav') return;
     const timer = setTimeout(() => setPhase('leaving'), NAV_MS);
     return () => clearTimeout(timer);
-  }, [phase, pathname]);
+  }, [phase]);
 
   useEffect(() => {
     if (phase !== 'leaving') return;
@@ -76,9 +76,8 @@ export default function PageLoader() {
 
 
   return (
-    <div
+    <output
       data-page-loader
-      role="status"
       aria-label="Loading"
       className={`${styles.overlay} ${isIntro ? '' : styles.nav} ${phase === 'leaving' ? styles.leaving : ''}`}
     >
@@ -100,6 +99,6 @@ export default function PageLoader() {
           <div className={styles.bar} />
         </>
       )}
-    </div>
+    </output>
   );
 }

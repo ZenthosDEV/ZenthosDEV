@@ -35,15 +35,16 @@ const InfiniteCarousel = ({
   if (!images || images.length === 0) return null;
 
   return (
-    <div
+    <section
       className="group w-full max-w-5xl mx-auto select-none"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      role="region"
       aria-roledescription="carousel"
       aria-label="Featured game screenshots"
     >
-      <div className="flex items-center justify-center gap-2 sm:gap-4 md:gap-6">
+      <div
+        className="flex items-center justify-center gap-2 sm:gap-4 md:gap-6"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
         <button
           type="button"
           onClick={cyclePrev}
@@ -81,7 +82,6 @@ const InfiniteCarousel = ({
             return (
               <div
                 key={img.id ?? index}
-                onClick={diff === -1 ? cyclePrev : diff === 1 ? cycleNext : undefined}
                 aria-hidden={diff !== 0}
                 className={`absolute left-0 right-0 mx-auto top-1/2 -translate-y-1/2 w-full max-w-82.5 sm:max-w-92.5 md:max-w-110 aspect-video overflow-hidden rounded-xl border will-change-[translate,scale,opacity] transition-[translate,scale,opacity,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${stateClasses}`}
                 style={{ zIndex }}
@@ -100,6 +100,15 @@ const InfiniteCarousel = ({
                   }`}
                   aria-hidden="true"
                 />
+                {(diff === -1 || diff === 1) && (
+                  <button
+                    type="button"
+                    onClick={diff === -1 ? cyclePrev : cycleNext}
+                    tabIndex={-1}
+                    aria-label={diff === -1 ? "Previous slide" : "Next slide"}
+                    className="absolute inset-0 z-10 cursor-pointer bg-transparent"
+                  />
+                )}
               </div>
             );
           })}
@@ -133,7 +142,7 @@ const InfiniteCarousel = ({
           );
         })}
       </div>
-    </div>
+    </section>
   );
 };
 

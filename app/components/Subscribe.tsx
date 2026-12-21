@@ -12,7 +12,7 @@ const Subscribe = () => {
           alt='Zenthos Games emblem'
           width={120}
           height={47}
-          className='h-auto w-[110px] sm:w-[120px]'
+          className='h-auto w-27.5 sm:w-30'
         />
         <div className='flex flex-col items-center text-center'>
           <p className={`${notoSerif.className} text-sm sm:text-base uppercase tracking-widest text-gold`}>
