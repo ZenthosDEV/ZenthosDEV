@@ -1,8 +1,6 @@
-import Link from 'next/link'
+import { Link } from '@heroui/link'
 import { notoSerif, roboto_condensed } from '../fonts/fonts'
 import Image from 'next/image'
-
-const CURRENT_YEAR = new Date().getFullYear()
 
 const Footer = () => {
   const discordLink = 'https://discord.gg/eSrP6YzC5R'
@@ -14,9 +12,9 @@ const Footer = () => {
         <div className='flex flex-col justify-center items-center'>
           <h1 className='text-2xl font-thin'>Games</h1>
           <Link
-            className='flex flex-row gap-x-1 text-base font-extralight text-white/90 hover:underline'
-            href='/darkvale'
-          >
+            underline='hover'
+            color='foreground'
+            className='flex flex-row gap-x-1 text-base font-extralight' href='#'>
             DARKVALE
           </Link>
         </div>
@@ -31,30 +29,31 @@ const Footer = () => {
         </div>
         <div className='flex flex-col justify-center items-center'>
           <h1 className='text-2xl font-thin'>Contact Us</h1>
-          <a
-            target='_blank'
-            rel='noopener noreferrer'
-            className='flex flex-row items-center gap-x-1 text-white/90 hover:underline'
-            href={discordLink}
-          >
-            Discord
-            <Image
+          <Link
+            underline='hover'
+            isExternal
+            color='foreground'
+            showAnchorIcon
+            anchorIcon={<Image
               src='/static/discord.svg'
               alt='Discord'
               height={18}
               width={18}
-            />
-          </a>
-          <a
-            className='flex flex-row gap-x-1 text-base font-extralight text-white/90 hover:underline'
-            href={`mailto:${email}`}
-          >
+            />}
+            className='flex flex-row gap-x-1' href={discordLink}>
+            Discord
+          </Link>
+          <Link
+            underline='hover'
+            isExternal
+            color='foreground'
+            className='flex flex-row gap-x-1 text-base font-extralight' href={`mailto:${email}`}>
             {email}
-          </a>
+          </Link>
         </div>
       </div>
       <div className='fixed bottom-2'>
-        <span className={`${notoSerif.className} text-sm`}>Zenthos Games | {CURRENT_YEAR}</span>
+        <span className={`${notoSerif.className} text-sm`}>Zenthos Games | {new Date().getFullYear()}</span>
       </div>
     </div>
   )
