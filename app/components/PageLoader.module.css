@@ -17,6 +17,11 @@
   pointer-events: none;
 }
 
+/* Lift the snow above the page-to-page loader only; the first-visit intro stays snow-free */
+:global(body):has(.nav) :global([data-snow]) {
+  z-index: 101 !important;
+}
+
 .sigil {
   position: relative;
   display: grid;

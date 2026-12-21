@@ -10,7 +10,6 @@
   html {
     background-color: #050304;
     color: var(--color-ivory);
-    scrollbar-color: #4a1a1e #050304;
   }
 
   body {
@@ -26,6 +25,15 @@
   ::selection {
     background-color: #8f1620;
     color: #fff;
+  }
+
+  /* Hide every scrollbar; scrolling by wheel, touch and keyboard still works */
+  * {
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
   }
 }
 
