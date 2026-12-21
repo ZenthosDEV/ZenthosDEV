@@ -1,0 +1,127 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: radial-gradient(circle at 50% 45%, #2a080d 0%, #0b0305 45%, #050304 100%);
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sigil {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(72vw, 300px);
+  aspect-ratio: 1;
+}
+
+.nav .sigil {
+  width: min(52vw, 200px);
+}
+
+.ring,
+.ringInner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgb(201 168 106 / 0.18);
+  border-top-color: #e6d3ac;
+  animation: spin 2.4s linear infinite;
+}
+
+.ringInner {
+  inset: 9%;
+  border-color: rgb(179 20 31 / 0.25);
+  border-bottom-color: #e0303c;
+  animation-duration: 1.7s;
+  animation-direction: reverse;
+}
+
+.nav .ring,
+.nav .ringInner {
+  animation-duration: 0.9s;
+}
+
+.eye {
+  width: 66%;
+  height: auto;
+  filter: drop-shadow(0 0 22px rgb(224 48 60 / 0.75));
+  animation: awaken 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nav .eye {
+  animation: blink 0.9s ease-in-out both;
+}
+
+.title {
+  font-family: 'Revamped', serif;
+  font-size: clamp(3rem, 11vw, 5.5rem);
+  line-height: 1.1;
+  padding: 0 0.1em;
+  background: linear-gradient(180deg, #fffdf8 30%, #e6d3ac 68%, #a8874e);
+  background-clip: text;
+  color: transparent;
+  animation: rise 1s ease 0.6s both;
+}
+
+.bar {
+  width: min(60vw, 260px);
+  height: 2px;
+  overflow: hidden;
+  background: rgb(201 168 106 / 0.18);
+}
+
+.bar::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #8f1620, #e6d3ac);
+  transform-origin: left;
+  animation: fill 2.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes awaken {
+  0% { opacity: 0; transform: scaleY(0.04); }
+  45% { opacity: 1; transform: scaleY(0.04); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes blink {
+  0%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.08); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring,
+  .ringInner,
+  .eye,
+  .nav .eye,
+  .title,
+  .bar::after {
+    animation: none;
+  }
+}
