@@ -1,45 +1,53 @@
 'use client'
 
-import { Tab, Tabs } from '@heroui/tabs'
-import { notoSerif } from '../fonts/fonts'
-import { cn } from '@heroui/react'
-import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { notoSerif } from '../fonts/fonts';
 
 interface NavBarProps {
-  className?: string
+  className?: string;
 }
+
+const NAV_ITEMS = [
+  { href: '/', label: 'Home' },
+  { href: '/darkvale', label: 'DARKVALE' },
+  { href: '/news', label: 'News' },
+  { href: '/account', label: 'Account' },
+  // This tab is disabled at this time
+  // { href: '/downloads', label: 'Downloads' },
+];
 
 const NavBar = ({ className }: NavBarProps) => {
-  const pathname = usePathname()
-  const router = useRouter()
-  const [selected, setSelected] = useState('/')
-
-  useEffect(() => {
-    setSelected(pathname)
-  }, [pathname])
-
-  const onChange = (key: string | number): void => {
-    router.push(key.toLocaleString());
-  }
+  const pathname = usePathname();
 
   return (
-    <nav className={cn('flex justify-center mb-8', className)}>
-      <Tabs selectedKey={selected} onSelectionChange={onChange} classNames={{
-        tabList: 'backdrop-filter backdrop-blur-sm bg-opacity-0 border-1 border-white/10 px-4 py-3',
-        tab: 'text-xl',
-        cursor: 'bg-white/10',
-        tabContent: `${notoSerif.className}`
-      }} radius='full' color='primary'>
-        <Tab key="/" title="Home" />
-        <Tab key="/darkvale" title="DARKVALE" />
-        <Tab key="/news" title="News" />
-        <Tab key="/account" title="Account" />
-        {/* This tab is disabled at this time */}
-        {/* <Tab key="/downloads" title="Downloads" /> */}
-      </Tabs>
+    <nav className={`flex justify-center mb-8 ${className ?? ''}`.trim()}>
+      <div
+        role="tablist"
+        aria-label="Primary navigation"
+        className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-transparent px-4 py-3 backdrop-filter backdrop-blur-sm"
+      >
+        {NAV_ITEMS.map(({ href, label }) => {
+          const isActive = pathname === href;
+          return (
+            <Link
+              key={href}
+              href={href}
+              role="tab"
+              aria-selected={isActive}
+              className={`${notoSerif.className} rounded-full px-4 py-1.5 text-xl transition-colors duration-200 ${
+                isActive
+                  ? 'bg-white/10 text-white'
+                  : 'text-white/70 hover:bg-white/5 hover:text-white'
+              }`}
+            >
+              {label}
+            </Link>
+          );
+        })}
+      </div>
     </nav>
-  )
-}
+  );
+};
 
-export default NavBar
+export default NavBar;

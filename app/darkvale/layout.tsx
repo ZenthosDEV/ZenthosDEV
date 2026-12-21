@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Providers } from '../Providers';
 import "../styles/index.css";
 
 export const metadata: Metadata = {
@@ -15,9 +14,5 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <Providers>
-      {children}
-    </Providers>
-  );
+  return children;
 }

@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from "react";
-import Image from "next/image"; // Adjust based on your NextUI/Next.js setup
-// import { Image as NextUIImage } from "@nextui-org/react"; // If using NextUI
+import Image from "next/image";
 
 interface InfiniteCarouselProps {
   images: { id: number, src: string; alt?: string }[];
@@ -20,11 +19,6 @@ const InfiniteCarousel = ({
   // 1. The function you can call whenever necessary to cycle to the next image
   const cycleNext = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % images.length);
-  }, [images.length]);
-
-  // Optional: A function to go backwards
-  const cyclePrev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
   }, [images.length]);
 
   // 2. Set up the customizable auto-play loop
@@ -91,6 +85,7 @@ const InfiniteCarousel = ({
               src={img.src}
               alt={img.alt || "Carousel image"}
               fill
+              sizes="(max-width: 768px) 280px, 400px"
               className="rounded-lg object-cover"
             />
           </div>

@@ -1,7 +1,5 @@
-import { Divider } from '@heroui/divider'
 import { notoSerif } from '../fonts/fonts'
 import NextImage from 'next/image'
-import { Image } from '@heroui/image'
 
 const BookUpdate = () => {
   return (
@@ -9,15 +7,14 @@ const BookUpdate = () => {
       <div className='flex flex-col backdrop-filter backdrop-blur-sm bg-gray-100/10 border-none rounded-full py-3 px-6'>
         <span className={`${notoSerif.className} text-2xl`}>Darkvale Story Book</span>
         <div className='flex w-full justify-center items-center'>
-          <Divider className='w-1/3 max-w-64 h-[1px] bg-white/50' />
-          <Image
+          <hr className='w-1/3 max-w-64 h-[1px] border-0 bg-white/50' />
+          <NextImage
             src="/static/circle-fill.svg"
             alt="circle"
             width={8}
             height={8}
-            as={NextImage}
           />
-          <Divider className='w-1/3 max-w-64 h-[1px] bg-white/50' />
+          <hr className='w-1/3 max-w-64 h-[1px] border-0 bg-white/50' />
         </div>
       </div>
       <div className='flex items-center justify-center gap-x-12 my-6 px-8 rounded-4xl mx-72 backdrop-filter backdrop-blur-sm bg-gray-100/10 border-none'>
@@ -34,12 +31,11 @@ const BookUpdate = () => {
           <p className={`${notoSerif.className} text-lg w-[450px] text-center uppercase`}>{`Limited copies available! grab yours before the darkness consumes it all`}</p>
         </div>
         <div className='w-[462px]'>
-          <Image
+          <NextImage
             src="/static/book_mockup.png"
-            alt="circle"
+            alt="Darkvale storybook mockup"
             width={462}
             height={400}
-            as={NextImage}
           />
         </div>
       </div>

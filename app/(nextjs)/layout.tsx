@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Providers } from "../Providers";
 import { BackgroundGrid } from '../components/BackgroundGrid';
 import MouseMoveEffect from '../components/MouseMoveEffect';
 import NavBar from '../components/NavBar';
@@ -30,14 +29,12 @@ export default function RootLayout({
           borderColor="#ffffff1a"
         />
       </div>
-      <Providers>
-        <MouseMoveEffect />
-        <div className="z-10 min-h-screen">
-          <NavBar className='my-8' />
-          {children}
-          <Footer />
-        </div>
-      </Providers>
+      <MouseMoveEffect />
+      <div className="z-10 min-h-screen">
+        <NavBar className='pt-8 pb-4' />
+        {children}
+        <Footer />
+      </div>
     </Fragment>
   );
 }
