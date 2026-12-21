@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface InfiniteCarouselProps {
   images: { id: number, src: string; alt?: string }[];
@@ -12,85 +13,126 @@ interface InfiniteCarouselProps {
 const InfiniteCarousel = ({
   images,
   autoPlay = true,
-  intervalTime = 3000 // Customizable wait time in ms
+  intervalTime = 3000
 }: InfiniteCarouselProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  // 1. The function you can call whenever necessary to cycle to the next image
   const cycleNext = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % images.length);
   }, [images.length]);
 
-  // 2. Set up the customizable auto-play loop
+  const cyclePrev = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
+  }, [images.length]);
+
   useEffect(() => {
-    if (!autoPlay) return;
+    if (!autoPlay || isPaused) return;
     const timer = setInterval(cycleNext, intervalTime);
     return () => clearInterval(timer);
-  }, [autoPlay, cycleNext, intervalTime]);
+  }, [autoPlay, isPaused, cycleNext, intervalTime]);
 
-  // Fallback if no images
   if (!images || images.length === 0) return null;
 
   return (
-    <div className="relative flex justify-center items-center h-[224px] w-[900px] overflow-hidden">
-      {images.map((img, index) => {
-        // 3. Calculate relative distance from the current active index
-        const num = images.length;
-        let diff = (index - activeIndex + num) % num;
+    <div
+      className="group w-full max-w-5xl mx-auto select-none"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Featured game screenshots"
+    >
+      <div className="flex items-center justify-center gap-2 sm:gap-4 md:gap-6">
+        <button
+          type="button"
+          onClick={cyclePrev}
+          aria-label="Previous slide"
+          className="shrink-0 z-30 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-white/10 bg-black/35 text-white/70 opacity-45 backdrop-blur-sm transition-[opacity,background-color,border-color,color,transform] duration-200 group-hover:opacity-75 hover:!opacity-100 hover:bg-black/75 hover:border-red-500/50 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-red-500/60 cursor-pointer"
+        >
+          <ChevronLeft size={20} aria-hidden="true" />
+        </button>
 
-        // Normalize the diff so it spans smoothly from negative (left) to positive (right)
-        if (diff > Math.floor(num / 2)) {
-          diff -= num;
-        }
+        <div className="relative flex-1 min-w-0 max-w-[900px] h-[196px] sm:h-[224px] md:h-[268px] overflow-hidden">
+          {images.map((img, index) => {
+            const num = images.length;
+            let diff = (index - activeIndex + num) % num;
+            if (diff > Math.floor(num / 2)) {
+              diff -= num;
+            }
 
-        // 4. Map the relative distance to your Tailwind styles
-        let stateClasses = "";
-        let zIndex = 0;
+            let stateClasses = "";
+            let zIndex = 0;
 
-        if (diff === 0) {
-          // Center Image
-          stateClasses = "w-[400px] h-[224px] -translate-x-1/2 opacity-100 shadow-2xs";
-          zIndex = 20;
-        } else if (diff === -1) {
-          // Left Image
-          stateClasses = "w-[280px] h-[157px] -translate-x-[150%] opacity-100";
-          zIndex = 10;
-        } else if (diff === 1) {
-          // Right Image
-          stateClasses = "w-[280px] h-[157px] translate-x-[50%] opacity-100";
-          zIndex = 10;
-        } else if (diff < -1) {
-          // Hidden Images (sliding away to the left)
-          stateClasses = "w-[280px] h-[157px] -translate-x-[200%] opacity-0";
-          zIndex = 0;
-        } else if (diff > 1) {
-          // Hidden Images (staging on the right)
-          stateClasses = "w-[280px] h-[157px] translate-x-[100%] opacity-0";
-          zIndex = 0;
-        }
+            if (diff === 0) {
+              stateClasses = "translate-x-0 scale-100 opacity-100 border-gold/50";
+              zIndex = 20;
+            } else if (diff === -1) {
+              stateClasses = "-translate-x-[35%] sm:-translate-x-[58%] md:-translate-x-[62%] scale-[0.8] sm:scale-[0.66] opacity-0 sm:opacity-55 hover:sm:opacity-85 border-white/10 cursor-pointer";
+              zIndex = 10;
+            } else if (diff === 1) {
+              stateClasses = "translate-x-[35%] sm:translate-x-[58%] md:translate-x-[62%] scale-[0.8] sm:scale-[0.66] opacity-0 sm:opacity-55 hover:sm:opacity-85 border-white/10 cursor-pointer";
+              zIndex = 10;
+            } else {
+              stateClasses = "translate-x-0 scale-50 opacity-0 border-transparent pointer-events-none";
+              zIndex = 0;
+            }
 
-        return (
-          <div
-            key={img.id || index}
-            // `transition-all` is the magic that makes the movement and resizing smooth
-            className={`absolute left-1/2 top-1/2 -translate-y-1/2 transition-all duration-700 ease-in-out ${stateClasses}`}
-            style={{ zIndex }}
-          >
-            {/* Important: Apply w-full & h-full to the Image so it 
-              stretches to fill the animating wrapper div. 
-            */}
-            <Image
-              // isBlurred  <-- Add your NextUI specific props back here if needed
-              // as={NextImage}
-              src={img.src}
-              alt={img.alt || "Carousel image"}
-              fill
-              sizes="(max-width: 768px) 280px, 400px"
-              className="rounded-lg object-cover"
+            return (
+              <div
+                key={img.id ?? index}
+                onClick={diff === -1 ? cyclePrev : diff === 1 ? cycleNext : undefined}
+                aria-hidden={diff !== 0}
+                className={`absolute left-0 right-0 mx-auto top-1/2 -translate-y-1/2 w-full max-w-[330px] sm:max-w-[370px] md:max-w-[440px] aspect-video overflow-hidden rounded-xl border will-change-[translate,scale,opacity] transition-[translate,scale,opacity,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${stateClasses}`}
+                style={{ zIndex }}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt || "Carousel image"}
+                  fill
+                  priority={index === 0}
+                  sizes="(max-width: 640px) 330px, (max-width: 768px) 370px, 440px"
+                  className="object-cover"
+                />
+                <div
+                  className={`absolute inset-0 bg-black/40 transition-opacity duration-500 pointer-events-none ${
+                    diff === 0 ? "opacity-0" : "opacity-100"
+                  }`}
+                  aria-hidden="true"
+                />
+              </div>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={cycleNext}
+          aria-label="Next slide"
+          className="shrink-0 z-30 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-white/10 bg-black/35 text-white/70 opacity-45 backdrop-blur-sm transition-[opacity,background-color,border-color,color,transform] duration-200 group-hover:opacity-75 hover:!opacity-100 hover:bg-black/75 hover:border-red-500/50 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-red-500/60 cursor-pointer"
+        >
+          <ChevronRight size={20} aria-hidden="true" />
+        </button>
+      </div>
+
+      <div className="mt-4 flex items-center justify-center gap-2" role="tablist" aria-label="Slide selector">
+        {images.map((img, index) => {
+          const isActive = index === activeIndex;
+          return (
+            <button
+              key={img.id ?? index}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-label={`Go to slide ${index + 1}`}
+              onClick={() => setActiveIndex(index)}
+              className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                isActive ? "w-6 bg-red-500" : "w-2 bg-white/30 hover:bg-white/60"
+              }`}
             />
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </div>
   );
 };
