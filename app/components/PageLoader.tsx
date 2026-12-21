@@ -86,7 +86,7 @@ export default function PageLoader() {
         <span className={styles.ring} />
         <span className={styles.ringInner} />
         <Image
-          src="/static/eye-red-black.png"
+          src="/static/eye-red-black.svg"
           alt=""
           width={240}
           height={94}
