@@ -1,103 +1,41 @@
-'use client';
+'use client'
 
-import React, { useState, useEffect, useCallback } from "react";
-import Image from "next/image"; // Adjust based on your NextUI/Next.js setup
-// import { Image as NextUIImage } from "@nextui-org/react"; // If using NextUI
+import { useCallback, useEffect, useState } from 'react'
+import Image from 'next/image'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 interface InfiniteCarouselProps {
-  images: { id: number, src: string; alt?: string }[];
-  autoPlay?: boolean;
-  intervalTime?: number;
+  images: { id: number; src: string; alt?: string }[]
+  autoPlay?: boolean
+  intervalTime?: number
 }
 
-const InfiniteCarousel = ({
-  images,
-  autoPlay = true,
-  intervalTime = 3000 // Customizable wait time in ms
-}: InfiniteCarouselProps) => {
-  const [activeIndex, setActiveIndex] = useState(0);
+const InfiniteCarousel = ({ images, autoPlay = true, intervalTime = 5000 }: InfiniteCarouselProps) => {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const cycle = useCallback((direction: number) => setActiveIndex((current) => (current + direction + images.length) % images.length), [images.length])
 
-  // 1. The function you can call whenever necessary to cycle to the next image
-  const cycleNext = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % images.length);
-  }, [images.length]);
-
-  // Optional: A function to go backwards
-  const cyclePrev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + images.length) % images.length);
-  }, [images.length]);
-
-  // 2. Set up the customizable auto-play loop
   useEffect(() => {
-    if (!autoPlay) return;
-    const timer = setInterval(cycleNext, intervalTime);
-    return () => clearInterval(timer);
-  }, [autoPlay, cycleNext, intervalTime]);
+    if (!autoPlay || images.length < 2) return
+    const timer = window.setInterval(() => cycle(1), intervalTime)
+    return () => window.clearInterval(timer)
+  }, [autoPlay, cycle, intervalTime, images.length])
 
-  // Fallback if no images
-  if (!images || images.length === 0) return null;
+  if (!images.length) return null
+  const active = images[activeIndex]
 
   return (
-    <div className="relative flex justify-center items-center h-[224px] w-[900px] overflow-hidden">
-      {images.map((img, index) => {
-        // 3. Calculate relative distance from the current active index
-        const num = images.length;
-        let diff = (index - activeIndex + num) % num;
-
-        // Normalize the diff so it spans smoothly from negative (left) to positive (right)
-        if (diff > Math.floor(num / 2)) {
-          diff -= num;
-        }
-
-        // 4. Map the relative distance to your Tailwind styles
-        let stateClasses = "";
-        let zIndex = 0;
-
-        if (diff === 0) {
-          // Center Image
-          stateClasses = "w-[400px] h-[224px] -translate-x-1/2 opacity-100 shadow-2xs";
-          zIndex = 20;
-        } else if (diff === -1) {
-          // Left Image
-          stateClasses = "w-[280px] h-[157px] -translate-x-[150%] opacity-100";
-          zIndex = 10;
-        } else if (diff === 1) {
-          // Right Image
-          stateClasses = "w-[280px] h-[157px] translate-x-[50%] opacity-100";
-          zIndex = 10;
-        } else if (diff < -1) {
-          // Hidden Images (sliding away to the left)
-          stateClasses = "w-[280px] h-[157px] -translate-x-[200%] opacity-0";
-          zIndex = 0;
-        } else if (diff > 1) {
-          // Hidden Images (staging on the right)
-          stateClasses = "w-[280px] h-[157px] translate-x-[100%] opacity-0";
-          zIndex = 0;
-        }
-
-        return (
-          <div
-            key={img.id || index}
-            // `transition-all` is the magic that makes the movement and resizing smooth
-            className={`absolute left-1/2 top-1/2 -translate-y-1/2 transition-all duration-700 ease-in-out ${stateClasses}`}
-            style={{ zIndex }}
-          >
-            {/* Important: Apply w-full & h-full to the Image so it 
-              stretches to fill the animating wrapper div. 
-            */}
-            <Image
-              // isBlurred  <-- Add your NextUI specific props back here if needed
-              // as={NextImage}
-              src={img.src}
-              alt={img.alt || "Carousel image"}
-              fill
-              className="rounded-lg object-cover"
-            />
-          </div>
-        );
-      })}
+    <div className="mx-auto w-full max-w-5xl">
+      <div className="group relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-black/50 shadow-[0_24px_70px_rgba(0,0,0,.45)] sm:aspect-[2/1]">
+        <Image key={active.id} src={active.src} alt={active.alt || 'Featured game artwork'} fill priority sizes="(max-width: 768px) 100vw, 900px" className="object-cover transition duration-700 group-hover:scale-[1.015]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
+        <button type="button" aria-label="Previous image" onClick={() => cycle(-1)} className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur-md transition hover:bg-black/75 sm:left-5"><ChevronLeft size={20} /></button>
+        <button type="button" aria-label="Next image" onClick={() => cycle(1)} className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur-md transition hover:bg-black/75 sm:right-5"><ChevronRight size={20} /></button>
+        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-black/40 px-3 py-2 backdrop-blur-md" aria-label={`Slide ${activeIndex + 1} of ${images.length}`}>
+          {images.map((image, index) => <button key={image.id} type="button" aria-label={`Show image ${index + 1}`} aria-current={index === activeIndex} onClick={() => setActiveIndex(index)} className={`h-1.5 rounded-full transition-all ${index === activeIndex ? 'w-7 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/80'}`} />)}
+        </div>
+      </div>
     </div>
-  );
-};
+  )
+}
 
-export default InfiniteCarousel;
+export default InfiniteCarousel

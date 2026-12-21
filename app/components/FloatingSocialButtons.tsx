@@ -1,8 +1,7 @@
 'use client'
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { Button, Tooltip } from "@heroui/react";
+import { motion } from "motion/react";
 import { UilDiscord } from '../icons/UilDiscord';
 import { UilGithub } from '../icons/UilGitub';
 import { UilTwitter } from '../icons/UilTwitter';
@@ -32,32 +31,33 @@ const FloatingActionButton = () => {
           transition={{ duration: 0.3, staggerChildren: 0.1 }}
           className="flex flex-col gap-2"
         >
-          {socialButtons.map(({ icon, label, link }, index) => (
-            <Tooltip key={index} className="capitalize bg-red-800 text-white" placement="left" content={label}>
-              <Button
-                onPress={() => link !== "#" && window.open(link, "_blank")}
-                isIconOnly
-                size='lg'
-                className="flex items-center justify-center bg-[#990d0f] text-white"
-                radius="full"
+          {socialButtons.map(({ icon, label, link }) => (
+            <div key={label} className="group relative flex items-center">
+              <span className="pointer-events-none absolute right-14 whitespace-nowrap rounded-md bg-red-800 px-2.5 py-1 text-xs capitalize text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100">
+                {label}
+              </span>
+              <button
+                type="button"
+                aria-label={label}
+                onClick={() => link !== "#" && window.open(link, "_blank", "noopener,noreferrer")}
+                className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-[#990d0f] text-white transition-transform hover:scale-105 active:scale-95"
               >
                 {icon}
-              </Button>
-            </Tooltip>
+              </button>
+            </div>
           ))}
         </motion.div>
       )}
 
       {/* Toggle Button */}
-      <Button
-        isIconOnly
-        size='lg'
-        className="bg-red-700 text-white flex items-center justify-center"
-        radius="full"
-        onPress={() => setIsOpen(!isOpen)}
+      <button
+        type="button"
+        aria-label={isOpen ? "Close social menu" : "Open social menu"}
+        className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-red-700 text-white transition-transform hover:scale-105 active:scale-95"
+        onClick={() => setIsOpen(!isOpen)}
       >
-        {isOpen ?  <UilBrokenGlobe/> : <UilGlobe/>}
-      </Button>
+        {isOpen ? <UilBrokenGlobe /> : <UilGlobe />}
+      </button>
     </div>
   );
 };

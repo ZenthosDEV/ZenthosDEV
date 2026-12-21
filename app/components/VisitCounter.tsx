@@ -1,6 +1,5 @@
 'use client'
 
-import { Code } from '@heroui/react';
 import { useEffect, useState } from "react";
 
 const API_URL = "https://counter.apex-cloud.workers.dev";
@@ -19,7 +18,11 @@ const VisitCounter = () => {
     incrementView();
   }, []);
 
-  return <Code color="danger" size="lg">Visitors : {views !== null ? views : "Loading..."}</Code>;
+  return (
+    <code className="inline-block rounded-lg bg-red-500/20 px-4 py-2 font-mono text-base text-red-400">
+      Visitors : {views !== null ? views : "Loading..."}
+    </code>
+  );
 };
 
 export default VisitCounter;
