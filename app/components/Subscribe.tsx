@@ -6,7 +6,7 @@ const Subscribe = () => {
 
   return (
     <section className='mx-auto my-8 sm:my-12 flex w-full max-w-xl items-center justify-center px-4'>
-      <div className='flex w-full flex-col items-center justify-center gap-y-3 rounded-tr-4xl rounded-bl-4xl border border-white/15 bg-white/[0.06] px-6 sm:px-12 py-8 backdrop-filter backdrop-blur-md shadow-2xl shadow-black/40'>
+      <div className='surface flex w-full flex-col items-center justify-center gap-y-3 rounded-tr-4xl rounded-bl-4xl px-6 sm:px-12 py-8'>
         <Image
           src='/static/eye-red-black.png'
           alt='Zenthos Games emblem'
@@ -15,10 +15,10 @@ const Subscribe = () => {
           className='h-auto w-[110px] sm:w-[120px]'
         />
         <div className='flex flex-col items-center text-center'>
-          <p className={`${notoSerif.className} text-sm sm:text-base uppercase tracking-widest text-red-300/90`}>
+          <p className={`${notoSerif.className} text-sm sm:text-base uppercase tracking-widest text-gold`}>
             Subscribe &amp; Follow
           </p>
-          <h2 className={`${notoSerif.className} mt-1 text-2xl sm:text-3xl font-light text-white`}>
+          <h2 className={`${notoSerif.className} mt-1 text-2xl sm:text-3xl font-light text-ivory`}>
             Zenthos Games
           </h2>
           <div className='mt-4 flex flex-row items-center gap-x-6'>

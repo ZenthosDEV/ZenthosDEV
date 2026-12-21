@@ -65,7 +65,7 @@ const InfiniteCarousel = ({
             let zIndex = 0;
 
             if (diff === 0) {
-              stateClasses = "translate-x-0 scale-100 opacity-100 border-white/20 shadow-2xl shadow-red-950/60";
+              stateClasses = "translate-x-0 scale-100 opacity-100 border-gold/50";
               zIndex = 20;
             } else if (diff === -1) {
               stateClasses = "-translate-x-[35%] sm:-translate-x-[58%] md:-translate-x-[62%] scale-[0.8] sm:scale-[0.66] opacity-0 sm:opacity-55 hover:sm:opacity-85 border-white/10 cursor-pointer";
