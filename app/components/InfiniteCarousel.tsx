@@ -48,12 +48,12 @@ const InfiniteCarousel = ({
           type="button"
           onClick={cyclePrev}
           aria-label="Previous slide"
-          className="shrink-0 z-30 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-white/10 bg-black/35 text-white/70 opacity-45 backdrop-blur-sm transition-[opacity,background-color,border-color,color,transform] duration-200 group-hover:opacity-75 hover:!opacity-100 hover:bg-black/75 hover:border-red-500/50 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-red-500/60 cursor-pointer"
+          className="shrink-0 z-30 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-white/10 bg-black/35 text-white/70 opacity-45 backdrop-blur-sm transition-[opacity,background-color,border-color,color,transform] duration-200 group-hover:opacity-75 hover:opacity-100! hover:bg-black/75 hover:border-red-500/50 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-red-500/60 cursor-pointer"
         >
           <ChevronLeft size={20} aria-hidden="true" />
         </button>
 
-        <div className="relative flex-1 min-w-0 max-w-[900px] h-[196px] sm:h-[224px] md:h-[268px] overflow-hidden">
+        <div className="relative flex-1 min-w-0 max-w-225 h-49 sm:h-56 md:h-67 overflow-hidden">
           {images.map((img, index) => {
             const num = images.length;
             let diff = (index - activeIndex + num) % num;
@@ -83,7 +83,7 @@ const InfiniteCarousel = ({
                 key={img.id ?? index}
                 onClick={diff === -1 ? cyclePrev : diff === 1 ? cycleNext : undefined}
                 aria-hidden={diff !== 0}
-                className={`absolute left-0 right-0 mx-auto top-1/2 -translate-y-1/2 w-full max-w-[330px] sm:max-w-[370px] md:max-w-[440px] aspect-video overflow-hidden rounded-xl border will-change-[translate,scale,opacity] transition-[translate,scale,opacity,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${stateClasses}`}
+                className={`absolute left-0 right-0 mx-auto top-1/2 -translate-y-1/2 w-full max-w-82.5 sm:max-w-92.5 md:max-w-110 aspect-video overflow-hidden rounded-xl border will-change-[translate,scale,opacity] transition-[translate,scale,opacity,box-shadow,border-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${stateClasses}`}
                 style={{ zIndex }}
               >
                 <Image
@@ -109,7 +109,7 @@ const InfiniteCarousel = ({
           type="button"
           onClick={cycleNext}
           aria-label="Next slide"
-          className="shrink-0 z-30 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-white/10 bg-black/35 text-white/70 opacity-45 backdrop-blur-sm transition-[opacity,background-color,border-color,color,transform] duration-200 group-hover:opacity-75 hover:!opacity-100 hover:bg-black/75 hover:border-red-500/50 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-red-500/60 cursor-pointer"
+          className="shrink-0 z-30 flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-white/10 bg-black/35 text-white/70 opacity-45 backdrop-blur-sm transition-[opacity,background-color,border-color,color,transform] duration-200 group-hover:opacity-75 hover:opacity-100! hover:bg-black/75 hover:border-red-500/50 hover:text-white active:scale-95 focus-visible:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-red-500/60 cursor-pointer"
         >
           <ChevronRight size={20} aria-hidden="true" />
         </button>

@@ -9,14 +9,14 @@ const BookUpdate = () => {
           Darkvale Story Book
         </span>
         <div className='mt-1.5 flex w-full max-w-xs items-center justify-center gap-2'>
-          <hr className='flex-1 h-[1px] border-0 bg-gradient-to-r from-transparent to-gold/80' />
+          <hr className='flex-1 h-px border-0 bg-linear-to-r from-transparent to-gold/80' />
           <NextImage
             src="/static/circle-fill.svg"
             alt=""
             width={8}
             height={8}
           />
-          <hr className='flex-1 h-[1px] border-0 bg-gradient-to-l from-transparent to-gold/80' />
+          <hr className='flex-1 h-px border-0 bg-linear-to-l from-transparent to-gold/80' />
         </div>
       </div>
 
@@ -43,7 +43,7 @@ const BookUpdate = () => {
             alt="Darkvale storybook mockup"
             width={462}
             height={400}
-            className='w-full max-w-[440px] h-auto rounded-2xl drop-shadow-[0_30px_40px_rgba(143,22,32,0.45)]'
+            className='w-full max-w-110 h-auto rounded-2xl drop-shadow-[0_30px_40px_rgba(143,22,32,0.45)]'
           />
         </div>
       </div>
