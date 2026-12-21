@@ -5,12 +5,12 @@ import Subscribe from '../components/Subscribe'
 
 const page = () => {
   return (
-    <div className='flex flex-col'>
+    <main className='flex flex-col gap-y-6 md:gap-y-10 pb-6'>
       <Hero/>
       <News/>
       <BookUpdate/>
       <Subscribe/>
-    </div>
+    </main>
   )
 }
 

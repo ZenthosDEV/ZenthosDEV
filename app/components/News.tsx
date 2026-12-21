@@ -26,24 +26,26 @@ const News = () => {
     ]
 
   return (
-    <div className='flex items-center justify-center gap-x-12 my-6 mx-72'>
-      <div className='flex flex-col gap-y-4 items-center'>
-        <h1 className={`${notoSerif.className} uppercase text-3xl`}>Latest News!</h1>
-        <div className='w-[500px]'>
-          <YouTubeEmbed videoid="87jY6ViRebI" params="controls=0" />
+    <section className='mx-auto my-8 sm:my-12 w-full max-w-6xl px-4 sm:px-6 lg:px-8'>
+      <div className='grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12'>
+        <div className='flex flex-col items-center gap-y-4'>
+          <h2 className={`${notoSerif.className} text-2xl sm:text-3xl font-medium uppercase tracking-wide text-white`}>
+            Latest News!
+          </h2>
+          <div className='w-full overflow-hidden rounded-2xl border border-white/15 bg-black/40 shadow-2xl shadow-black/50'>
+            <YouTubeEmbed videoid="87jY6ViRebI" params="controls=0" />
+          </div>
+          <p className={`${notoSerif.className} text-lg sm:text-xl text-white/85`}>
+            Official Trailer
+          </p>
         </div>
-        <h1 className={`${notoSerif.className} text-xl`}>Official Trailer</h1>
+        <div className='flex flex-col gap-y-4'>
+          {data.map(({ date, title, content }, index) => (
+            <NewsComponent key={index} content={content} date={date} title={title} />
+          ))}
+        </div>
       </div>
-      <div className='flex flex-col gap-y-4'>
-        {
-          data.map(({ date, title, content }, index) => {
-            return (
-              <NewsComponent key={index} content={content} date={date} title={title} />
-            )
-          })
-        }
-      </div>
-    </div>
+    </section>
   )
 }
 
