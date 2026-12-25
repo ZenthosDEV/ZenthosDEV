@@ -84,7 +84,8 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       url: payload.data.url,
-      displayUrl: payload.data.display_url ?? payload.data.url,
+      // ImgBB's display_url is a downscaled (~640px) copy, so use the full-size file.
+      displayUrl: payload.data.url,
       thumbUrl: payload.data.thumb?.url ?? payload.data.url,
       deleteUrl: payload.data.delete_url,
     });
