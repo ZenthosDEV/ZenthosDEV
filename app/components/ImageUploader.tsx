@@ -4,6 +4,7 @@ import { useRef, useState, type DragEvent } from "react";
 import { ExternalLink, Loader2, Trash2, Upload } from "lucide-react";
 import { notoSerif } from "@/app/fonts/fonts";
 import type { NewsImageDTO } from "@/app/lib/news-validation";
+import { compressImage } from "@/app/lib/compress-image";
 
 interface ImageUploaderProps {
   label: string;
@@ -37,7 +38,7 @@ const ImageUploader = ({
 
     try {
       const formData = new FormData();
-      formData.append("file", file);
+      formData.append("file", await compressImage(file));
 
       const res = await fetch("/api/admin/upload", {
         method: "POST",
