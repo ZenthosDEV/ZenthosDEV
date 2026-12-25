@@ -9,7 +9,7 @@ const Footer = () => {
   const email = 'hello@zenthos.dev'
 
   return (
-    <footer className='relative mt-16 w-full bg-[linear-gradient(90deg,transparent,rgba(201,168,106,0.6),transparent),linear-gradient(180deg,rgba(20,8,11,0.6),rgba(0,0,0,0.85))] bg-[length:100%_1px,100%_100%] bg-no-repeat px-4 sm:px-6 lg:px-8 pt-10 pb-6 backdrop-blur-md'>
+    <footer className='relative mt-16 w-full bg-[linear-gradient(90deg,transparent,rgba(201,168,106,0.6),transparent),linear-gradient(180deg,rgba(20,8,11,0.6),rgba(0,0,0,0.85))] bg-size-[100%_1px,100%_100%] bg-no-repeat px-4 sm:px-6 lg:px-8 pt-10 pb-6 backdrop-blur-md'>
       <div className={`${roboto_condensed.className} mx-auto grid w-full max-w-5xl grid-cols-2 gap-8 sm:grid-cols-4 text-center sm:text-left`}>
         <div className='flex flex-col items-center sm:items-start gap-y-2'>
           <h2 className='text-xl font-medium tracking-wide text-gold'>Games</h2>
@@ -23,7 +23,12 @@ const Footer = () => {
         <div className='flex flex-col items-center sm:items-start gap-y-2'>
           <h2 className='text-xl font-medium tracking-wide text-gold'>Marketplaces</h2>
           <span className='text-base font-light text-ivory/60'>Steam</span>
-          <span className='text-base font-light text-ivory/60'>Itch.io</span>
+          <Link
+            className='text-base font-light text-ivory/75 transition-colors hover:text-ivory hover:underline'
+            href='https://zenthos-nevu-core.itch.io/' target='_blank'
+          >
+            itch.io
+          </Link>
         </div>
         <div className='flex flex-col items-center sm:items-start gap-y-2'>
           <h2 className='text-xl font-medium tracking-wide text-gold'>Company</h2>
