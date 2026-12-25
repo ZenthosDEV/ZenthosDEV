@@ -21,7 +21,7 @@ export async function generateMetadata(props: {
     title: `${article.title} | Zen Games`,
     description: article.excerpt || article.category,
     openGraph: article.coverImage
-      ? { images: [article.coverImage.displayUrl ?? article.coverImage.url] }
+      ? { images: [article.coverImage.url] }
       : undefined,
   };
 }
@@ -103,7 +103,7 @@ export default async function NewsArticlePage(props: {
         <div className="overflow-hidden rounded-2xl border border-gold/25 shadow-2xl shadow-black/70">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={article.coverImage.displayUrl ?? article.coverImage.url}
+            src={article.coverImage.url}
             alt={article.coverImage.alt || article.title}
             className="w-full h-auto object-cover"
           />
@@ -134,7 +134,7 @@ export default async function NewsArticlePage(props: {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={img.displayUrl ?? img.url}
+                  src={img.url}
                   alt={img.alt || `${article.title} image ${idx + 1}`}
                   className="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
