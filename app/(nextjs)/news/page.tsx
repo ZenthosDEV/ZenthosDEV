@@ -47,7 +47,7 @@ export default async function NewsPage() {
           content: article.title,
           slug: article.slug,
           imageUrl:
-            article.coverImage?.thumbUrl ?? article.coverImage?.url ?? undefined,
+            article.coverImage?.url ?? undefined,
         }))
       : FALLBACK_NEWS;
 
